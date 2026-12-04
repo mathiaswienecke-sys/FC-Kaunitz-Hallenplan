@@ -6,46 +6,65 @@
   <title>Hallenzeiten 2026/2027 – FC Kaunitz e.V. 1946</title>
   <style>
     :root {
-      --bg: #0e0e0e;
-      --surface: #181818;
-      --surface-hover: #222222;
-      --border: #2e2e2e;
-      --yellow: #ffd000;
-      --yellow-dark: #cca700;
-      --text: #f4f4f4;
-      --text-muted: #a3a3a3;
-      --green: #22c55e;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #f0f0f3;
+      --surface-hover: #ebebef;
+      --border: #d2d2d7;
+      --border-soft: #e5e5ea;
+      --yellow: #ffcc00;
+      --yellow-hover: #e6b800;
+      --yellow-tint: rgba(255, 204, 0, 0.16);
+      --black: #1d1d1f;
+      --text: #1d1d1f;
+      --text-secondary: #424245;
+      --text-muted: #6e6e73;
+      --green: #15803d;
       --green-bg: rgba(34, 197, 94, 0.14);
-      --blue: #3b82f6;
-      --blue-bg: rgba(59, 130, 246, 0.14);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.14);
+      --green-border: rgba(21, 128, 61, 0.35);
+      --blue: #1d4ed8;
+      --blue-bg: rgba(59, 130, 246, 0.12);
+      --blue-border: rgba(29, 78, 216, 0.3);
+      --red: #b91c1c;
+      --red-bg: rgba(239, 68, 68, 0.11);
+      --red-border: rgba(185, 28, 28, 0.32);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 3rem;
+      line-height: 1.48;
+      padding-bottom: 4rem;
     }
 
     header {
-      background: linear-gradient(180deg, #1a1a1a 0%, #0e0e0e 100%);
-      border-bottom: 2px solid var(--yellow);
-      padding: 1.25rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1rem 0;
     }
 
     .container {
-      max-width: 1050px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 0 1rem;
+      padding: 0 1.15rem;
     }
 
     .header-top {
@@ -56,15 +75,26 @@
       gap: 1rem;
     }
 
+    .brand-accent {
+      display: inline-block;
+      width: 28px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--yellow);
+      margin-bottom: 0.35rem;
+    }
+
     .brand h1 {
-      font-size: 1.4rem;
-      color: var(--yellow);
-      letter-spacing: 0.3px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      color: var(--black);
     }
 
     .brand p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
+      margin-top: 0.1rem;
     }
 
     .pin-box {
@@ -72,40 +102,63 @@
       align-items: center;
       gap: 0.5rem;
       background: var(--surface);
-      padding: 0.5rem 0.75rem;
-      border-radius: 8px;
+      padding: 0.42rem 0.55rem;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
     .pin-box input {
-      background: #0e0e0e;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.4rem 0.6rem;
-      border-radius: 6px;
-      width: 110px;
-      font-size: 0.9rem;
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      color: var(--black);
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      width: 118px;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .pin-box input:focus {
+      background: var(--surface);
+      border-color: var(--black);
     }
 
     .btn {
       background: var(--yellow);
-      color: #000;
-      border: none;
-      padding: 0.45rem 0.85rem;
-      border-radius: 6px;
-      font-weight: 700;
+      color: var(--black);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 0.48rem 0.9rem;
+      border-radius: 9px;
+      font-weight: 600;
       font-size: 0.85rem;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, transform 0.12s;
     }
 
     .btn:hover {
-      background: var(--yellow-dark);
+      background: var(--yellow-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: #ffffff;
+      border-color: var(--black);
+    }
+
+    .btn-dark:hover {
+      background: #323236;
     }
 
     .btn-outline {
-      background: transparent;
-      color: var(--text);
+      background: var(--surface);
+      color: var(--black);
       border: 1px solid var(--border);
     }
 
@@ -114,76 +167,111 @@
     }
 
     .btn-free {
-      background: var(--green);
-      color: #000;
+      background: var(--yellow);
+      color: var(--black);
     }
 
     .btn-claim {
-      background: var(--yellow);
-      color: #000;
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .btn-claim:hover {
+      background: #323236;
     }
 
     .btn-reset {
-      background: #333;
-      color: #fff;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
       font-weight: 500;
     }
 
+    .btn-reset:hover {
+      background: var(--surface-hover);
+    }
+
     .tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin: 1.25rem 0;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin: 1.35rem 0 1rem;
     }
 
     .tab-btn {
-      flex: 1;
-      min-width: 240px;
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
       text-align: left;
       cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .tab-btn:hover {
+      border-color: #b8b8be;
     }
 
     .tab-btn.active {
-      border-color: var(--yellow);
-      background: #1f1d12;
+      background: var(--black);
+      border-color: var(--black);
+      box-shadow: var(--shadow-md);
     }
 
     .tab-btn strong {
       display: block;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--black);
+    }
+
+    .tab-btn.active strong {
       color: var(--yellow);
-      font-size: 1rem;
     }
 
     .tab-btn span {
+      display: block;
       font-size: 0.82rem;
       color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .tab-btn.active span {
+      color: #d1d1d6;
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
       background: var(--surface);
-      padding: 0.85rem;
-      border-radius: 8px;
+      padding: 0.8rem;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
     .filters select {
-      background: #0e0e0e;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
+      background: var(--surface-subtle);
+      color: var(--black);
+      border: 1px solid transparent;
+      padding: 0.55rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
       flex: 1;
-      min-width: 170px;
+      min-width: 175px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filters select:focus {
+      background: var(--surface);
+      border-color: var(--black);
     }
 
     .date-group {
@@ -194,112 +282,161 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.5rem 0.75rem;
-      background: #1c1c1c;
-      border-left: 4px solid var(--yellow);
-      border-radius: 4px;
+      padding: 0.55rem 0.9rem;
+      background: var(--black);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
       margin-bottom: 0.6rem;
-      font-weight: 700;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+    }
+
+    .date-header span:first-child {
+      color: var(--yellow);
     }
 
     .slot-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 0.5rem;
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.55rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-sm);
     }
 
     .slot-card.blocked {
-      border-color: rgba(239, 68, 68, 0.4);
       background: var(--red-bg);
+      border-color: var(--red-border);
     }
 
     .slot-card.free {
-      border-color: rgba(34, 197, 94, 0.5);
+      background: #fffdf2;
+      border-color: var(--yellow-hover);
     }
 
     .slot-info {
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.25rem;
     }
 
     .slot-time {
       font-weight: 700;
-      color: var(--yellow);
-      font-size: 0.95rem;
+      color: var(--black);
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
     }
 
     .slot-team {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
+      color: var(--black);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .slot-meta {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
+    }
+
+    .slot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
 
     .badge {
       display: inline-block;
-      padding: 0.2rem 0.55rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
-      margin-right: 0.4rem;
     }
 
-    .badge-belegt { background: #2a2a2a; color: #d4d4d4; }
-    .badge-frei { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
-    .badge-uebernommen { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue); }
-    .badge-gesperrt { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+    .badge-belegt {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .badge-frei {
+      background: var(--yellow);
+      color: var(--black);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .badge-uebernommen {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+
+    .badge-gesperrt {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
 
     .rules-box {
-      margin-top: 2rem;
+      margin-top: 2.25rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.1rem;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
     }
 
     .rules-box h3 {
-      color: var(--yellow);
-      margin-bottom: 0.65rem;
+      color: var(--black);
+      margin-bottom: 0.85rem;
       font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
 
     .rules-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.85rem;
+      gap: 0.8rem;
       font-size: 0.88rem;
     }
 
     .rule-item {
-      background: #121212;
-      padding: 0.75rem;
-      border-radius: 6px;
-      border: 1px solid #262626;
+      background: var(--bg);
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
     }
 
     .rule-item strong {
       display: block;
-      color: var(--yellow);
+      color: var(--black);
       margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .rule-item p, .rule-item {
+      color: var(--text-secondary);
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.75);
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -313,46 +450,61 @@
 
     .modal {
       background: var(--surface);
-      border: 1px solid var(--yellow);
-      border-radius: 10px;
-      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
       width: 100%;
       max-width: 420px;
+      box-shadow: var(--shadow-md);
     }
 
     .modal h3 {
-      color: var(--yellow);
-      margin-bottom: 0.75rem;
+      color: var(--black);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.4rem;
     }
 
     .modal label {
       display: block;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.65rem;
-      margin-bottom: 0.25rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 0.75rem;
+      margin-bottom: 0.28rem;
     }
 
     .modal input, .modal select {
       width: 100%;
-      padding: 0.55rem;
-      background: #0e0e0e;
+      padding: 0.58rem 0.7rem;
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 6px;
+      color: var(--black);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .modal input:focus, .modal select:focus {
+      background: var(--surface);
+      border-color: var(--black);
     }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 0.5rem;
-      margin-top: 1.15rem;
+      margin-top: 1.25rem;
     }
 
     .status-banner {
       text-align: center;
-      padding: 2rem;
+      padding: 2.2rem 1rem;
       color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
     }
   </style>
 </head>
@@ -361,6 +513,7 @@
 <header>
   <div class="container header-top">
     <div class="brand">
+      <div class="brand-accent"></div>
       <h1>FC Kaunitz e.V. 1946 – Hallenzeiten</h1>
       <p>Wintersaison 2026/2027 (02.11.2026 – 27.02.2027) • Interaktiver Belegungsplan</p>
     </div>
@@ -407,19 +560,19 @@
     <h3>Wichtige Hinweise für beide Sporthallen</h3>
     <div class="rules-grid">
       <div class="rule-item">
-        <strong>🔑 Hallenschlüssel</strong>
+        <strong>Hallenschlüssel</strong>
         Die Schlüssel befinden sich im Heizungsraum im Vereinsheim. Bitte nach der letzten Nutzung am Tag wieder dort ablegen.
       </div>
       <div class="rule-item">
-        <strong>📋 Anwesenheitsliste</strong>
+        <strong>Anwesenheitsliste</strong>
         Bitte tragt euch bei jeder Hallennutzung vor Ort in die dafür vorgesehene Liste ein.
       </div>
       <div class="rule-item">
-        <strong>✔ Sauberkeit</strong>
+        <strong>Sauberkeit</strong>
         Halle sauber und ordentlich verlassen. Bitte hinterlasst sie so, wie ihr sie selbst vorfinden möchtet.
       </div>
       <div class="rule-item">
-        <strong>📢 Wichtig: Absagen</strong>
+        <strong>Wichtig: Absagen</strong>
         Sollte eine Mannschaft ihre Zeit nicht nutzen können, gebt bitte rechtzeitig hier im Plan (und in der Gruppe) Bescheid, damit andere die freie Zeit übernehmen können.
       </div>
     </div>
@@ -430,7 +583,7 @@
 <div class="modal-backdrop" id="actionModal">
   <div class="modal">
     <h3 id="modalTitle">Termin anpassen</h3>
-    <p id="modalDesc" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+    <p id="modalDesc" style="font-size: 0.88rem; color: var(--text-muted);"></p>
 
     <div id="claimTeamWrapper">
       <label for="modalTeamSelect">Übernehmende Mannschaft</label>
@@ -442,7 +595,7 @@
 
     <div class="modal-actions">
       <button class="btn btn-outline" id="modalCancel">Abbrechen</button>
-      <button class="btn" id="modalConfirm">Speichern</button>
+      <button class="btn btn-dark" id="modalConfirm">Speichern</button>
     </div>
   </div>
 </div>
@@ -481,8 +634,7 @@
   // Sperrtage (Samstags: 14.11., 21.11. und 28.11.2026)
   const BLOCKED_DATES = ["2026-11-14", "2026-11-21", "2026-11-28"];
 
-  // Wochenplan exakt nach PDF-Vorlage (0 = So, 1 = Mo, 2 = Di, 3 = Mi, 4 = Do, 5 = Fr, 6 = Sa)
-    // Wochenplan exakt nach PDF-Vorlage bzw. Tausch (0 = So, 1 = Mo, 2 = Di, 3 = Mi, 4 = Do, 5 = Fr, 6 = Sa)
+  // Wochenplan (0 = So, 1 = Mo, 2 = Di, 3 = Mi, 4 = Do, 5 = Fr, 6 = Sa)
   const WEEKLY_TEMPLATE = [
     // Sporthalle Grundschule Kaunitz
     { hall: "kaunitz", weekday: 2, time: "16:00 - 18:30 Uhr", team: "F3-Jugend" },
@@ -507,7 +659,6 @@
     { hall: "bornholte", weekday: 6, time: "16:15 - 17:30 Uhr", team: "D2-Jugend" },
     { hall: "bornholte", weekday: 6, time: "17:30 - 19:00 Uhr", team: "A-Jugend" }
   ];
-
 
   const WEEKDAY_NAMES = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 
@@ -534,8 +685,8 @@
   function updatePinUI() {
     if (isUnlocked) {
       pinBox.innerHTML = `
-        <span style="color: var(--green); font-size: 0.85rem; font-weight: 700;">✔ Trainer-Modus aktiv</span>
-        <button class="btn btn-outline" id="lockBtn" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">Sperren</button>
+        <span style="color: var(--green); font-size: 0.85rem; font-weight: 700;">Trainer-Modus aktiv</span>
+        <button class="btn btn-outline" id="lockBtn" style="padding: 0.35rem 0.65rem; font-size: 0.8rem;">Sperren</button>
       `;
       document.getElementById("lockBtn").addEventListener("click", () => {
         localStorage.removeItem("fck_pin");
@@ -676,7 +827,7 @@
         <div class="date-group">
           <div class="date-header">
             <span>${dayName}, ${formatDateDE(date)}</span>
-            <span style="font-size: 0.8rem; color: var(--text-muted);">${slots.length} Eintrag/Einträge</span>
+            <span style="font-size: 0.8rem; color: #d1d1d6;">${slots.length} Eintrag/Einträge</span>
           </div>
       `;
 
@@ -697,7 +848,7 @@
           if (isUnlocked) {
             actionButtons += `<button class="btn btn-claim" data-action="claim" data-id="${slot.id}">Zeit übernehmen</button>`;
             if (slot.defaultTeam !== "Frei") {
-              actionButtons += ` <button class="btn btn-reset" data-action="reset" data-id="${slot.id}">Rückgängig</button>`;
+              actionButtons += `<button class="btn btn-reset" data-action="reset" data-id="${slot.id}">Rückgängig</button>`;
             }
           }
         } else if (slot.status === "uebernommen") {
@@ -706,7 +857,7 @@
           metaText = slot.updatedBy ? `Übernommen durch: ${slot.updatedBy}` : "";
           if (isUnlocked) {
             actionButtons += `<button class="btn btn-free" data-action="free" data-id="${slot.id}">Wieder freigeben</button>`;
-            actionButtons += ` <button class="btn btn-reset" data-action="reset" data-id="${slot.id}">Standard wiederherstellen</button>`;
+            actionButtons += `<button class="btn btn-reset" data-action="reset" data-id="${slot.id}">Standard wiederherstellen</button>`;
           }
         } else {
           badgeHtml = `<span class="badge badge-belegt">Belegt</span>`;
@@ -721,10 +872,10 @@
           <div class="slot-card ${slot.status === "gesperrt" ? "blocked" : ""} ${slot.status === "frei" ? "free" : ""}">
             <div class="slot-info">
               <div class="slot-time">${slot.time}</div>
-              <div class="slot-team">${badgeHtml} ${teamDisplay}</div>
+              <div class="slot-team">${badgeHtml} <span>${teamDisplay}</span></div>
               ${metaText ? `<div class="slot-meta">${metaText}</div>` : ""}
             </div>
-            <div>${actionButtons}</div>
+            <div class="slot-actions">${actionButtons}</div>
           </div>
         `;
       });
